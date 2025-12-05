@@ -1,0 +1,222 @@
+ html {
+            font-family: 'Sometype Mono', monospace;
+            font-weight: 500;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: black url(./img/wallhaven-wezxwx_1920x1080.png) center/cover no-repeat;
+            user-select: none;
+        }
+
+        :root {
+            --width: 16px;
+            --height: 16px;
+            --gap: 6px;
+            --gap2: 10px;
+            --padding1: 6px;
+            --padding2: 8px 14px;
+            --padding3: 8px;
+            --text-size: 10px;
+            --text-size2: 13px;
+            --border-radius: 10px;
+            --hover-bg: #282A38;
+            --press-bg: #323445;
+        }
+
+        * {
+            /* border: solid 1px red; */
+        }
+
+        .bottom-bar {
+            position: absolute;
+            bottom: 10px;
+            width: calc(100% - 400px);
+            background: #16171B;
+            outline: solid 2px #A84047;
+            outline-offset: -2px;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--padding1);
+            box-sizing: border-box;
+            gap: var(--gap);
+            flex-wrap: wrap;
+            anchor-name: --bar;
+        }
+
+        .bottom-bar-left,
+        .bottom-bar-center,
+        .bottom-bar-right {
+            display: flex;
+            gap: var(--gap);
+        }
+
+        .button-1,
+        .button-2,
+        .button-3 {
+            all: unset;
+            display: block;
+            border-radius: calc(var(--border-radius) - var(--padding1));
+            padding: var(--padding2);
+            gap: var(--gap);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            outline: solid 1.5px #B9BBCD;
+            outline-offset: -1.5px;
+            background-color: #1A1B24;
+            transition: 300ms;
+        }
+
+        .button-2 {
+            padding: var(--padding3);
+        }
+
+        .button-3 {
+            display: flex;
+            justify-content: start;
+            gap: var(--gap);
+            border: none;
+            padding: var(--padding3);
+            outline: none;
+            background-color: #20212B;
+        }
+
+        .icon {
+            width: var(--width);
+            height: var(--height);
+            fill: rgba(255, 255, 255, 0.5);
+            transition: 300ms;
+        }
+
+
+        .text,
+        .text-2 {
+            font-size: var(--text-size);
+            color: rgba(255, 255, 255, 0.5);
+            white-space: nowrap;
+            transition: 300ms;
+        }
+
+        .text-2 {
+            font-size: var(--text-size2);
+        }
+
+        .button-1:hover,
+        .button-2:hover,
+        .button-3:hover,
+        .volume:hover {
+            background-color: var(--hover-bg);
+
+            .icon {
+                fill: #B9965E;
+            }
+
+            .slider {
+                background-color: #20212B;
+            }
+        }
+
+        .button-1:focus {
+            padding-right: 70px;
+            padding-left: 10px;
+
+        }
+
+        .button-1:active,
+        .button-2:active,
+        .button-3:active,
+        .volume:active {
+            background-color: var(--press-bg);
+
+            .text {
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+
+        }
+
+        .menu {
+            transition: 300ms;
+            gap: var(--gap);
+            box-sizing: border-box;
+            padding: var(--padding1);
+            margin-bottom: 100px;
+            bottom: anchor(top);
+            width: 25%;
+            outline: solid 2px #A84047;
+            outline-offset: -2px;
+            border-radius: var(--border-radius);
+            position-anchor: --bar;
+            background-color: #1A1B24;
+        }
+
+        .menu:popover-open {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scripts {
+            display: flex;
+            gap: var(--gap);
+            flex-direction: column;
+            padding: var(--padding1);
+            background-color: #1A1B24;
+            border-radius: calc(var(--border-radius) - var(--padding1));
+            outline: solid 1.5px #B9BBCD;
+            outline-offset: -1.5px;
+        }
+
+        #script {
+            outline: solid 1.5px #B9965E;
+            outline-offset: -1.5px;
+            justify-content: space-between;
+        }
+
+        #speaker {
+            anchor-name: --val;
+        }
+
+        .volume {
+
+            position-anchor: --val;
+            inset: auto;
+            bottom: anchor(top);
+            left: anchor(center);
+            translate: -50% 0;
+            margin-bottom: 15px;
+            background-color: #1A1B24;
+            outline: solid 1.5px #A84047;
+            outline-offset: -1.5px;
+            border-radius: var(--border-radius);
+            padding: var(--padding1);
+            align-items: center;
+            gap: var(--gap2);
+            transition: 300ms;
+
+        }
+
+        .volume:popover-open {
+            display: flex;
+
+        }
+
+        .slider {
+            width: 120px;
+            height: 14px;
+            background-color: #282A38;
+            border-radius: calc(var(--border-radius) - var(--padding1));
+        }
+
+        .fill {
+            width: 27%;
+            height: 100%;
+            background-color: #B9965E;
+            border-radius: calc(var(--border-radius) - var(--padding1));
+        }
